@@ -90,7 +90,7 @@ class Snake(GameObject):
             self,
             body_color: tuple[int, int, int] = SNAKE_COLOR,
             length: int = 1,
-            positions: list[tuple] = [CENTR_OF_GAME_FIELD],
+            positions=[CENTR_OF_GAME_FIELD],
             direction: tuple[int, int] = RIGHT,
             next_direction=None,
             last=None
