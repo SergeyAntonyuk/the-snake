@@ -171,4 +171,4 @@ cython_debug/
 .pypirc
 
 # My temp trainy files
-examples.py
+explain-me.py

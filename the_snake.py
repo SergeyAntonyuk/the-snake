@@ -8,6 +8,12 @@ GRID_SIZE = 20
 GRID_WIDTH = SCREEN_WIDTH // GRID_SIZE
 GRID_HEIGHT = SCREEN_HEIGHT // GRID_SIZE
 
+ALL_POSITIONS = frozenset([
+    (column * GRID_SIZE, row * GRID_SIZE)
+    for column in range(GRID_WIDTH)
+    for row in range(GRID_HEIGHT)
+])
+
 CENTR_OF_GAME_FIELD = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
 
 UP = (0, -1)
@@ -76,13 +82,7 @@ class Apple(GameObject):
 
     def randomize_position(self, occupied_positions=()):
         """Устанавливает яблоко в случайную свободную клетку."""
-        occupied_cells = set(occupied_positions)
-        free_positions = [
-            (column * GRID_SIZE, row * GRID_SIZE)
-            for column in range(GRID_WIDTH)
-            for row in range(GRID_HEIGHT)
-            if (column * GRID_SIZE, row * GRID_SIZE) not in occupied_cells
-        ]
+        free_positions = list(ALL_POSITIONS.difference(occupied_positions))
         self.position = choice(free_positions) if free_positions else None
 
     def draw(self):
