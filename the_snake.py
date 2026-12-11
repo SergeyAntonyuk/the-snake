@@ -180,7 +180,8 @@ def main():
         if apple.position == head_position:
             snake.length += 1
             apple.randomize_position(snake.positions)
-        elif head_position in snake.positions[4:]:
+
+        if apple.position is None or head_position in snake.positions[4:]:
             snake.reset()
             if apple.position is None or apple.position in snake.positions:
                 apple.randomize_position(snake.positions)
